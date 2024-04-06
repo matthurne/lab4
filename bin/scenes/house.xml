@@ -1,0 +1,729 @@
+<?xml version="1.1" ?>
+<scene version="3.0" date="1 November 2005">
+<object name="house">
+	<!-- ************************* ROOF ************************* -->
+	<polygon name="roof left front trim">
+		<side name="front">
+			<color r="1.0" g="1.0" b="1.0" a="1.0" />
+			<texture src="images/wood.jpg" />
+		</side>
+		<side name="back">
+			<color r="0.95" g="0.95" b="0.95" a="1.0" />
+		</side>
+		<vertex x="-5.0" y="77.5"  z="5.0" s="0.0" t="0.0" />
+		<vertex x="50.0" y="105.0" z="5.0" s="3.0" t="0.0" />
+		<vertex x="50.0" y="110.0" z="5.0" s="3.0" t="1.0" />
+		<vertex x="-5.0" y="82.5"  z="5.0" s="0.0" t="1.0" />
+		<normal x="0.0" y="0.0" z="1.0" />
+	</polygon>
+	<polygon name="roof right front trim">
+		<side name="front">
+			<color r="1.0" g="1.0" b="1.0" a="1.0" />
+			<texture src="images/wood.jpg" />
+		</side>
+		<side name="back">
+			<color r="0.95" g="0.95" b="0.95" a="1.0" />
+		</side>
+		<vertex x="50.0"  y="105.0" z="5.0" s="0.0" t="0.0" />
+		<vertex x="105.0" y="77.5"  z="5.0" s="3.0" t="0.0" />
+		<vertex x="105.0" y="82.5"  z="5.0" s="3.0" t="1.0" />
+		<vertex x="50.0"  y="110.0" z="5.0" s="0.0" t="1.0" />
+		<normal x="0.0" y="0.0" z="1.0" />
+	</polygon>
+	<polygon name="roof left back trim">
+		<side name="front">
+			<color r="1.0" g="1.0" b="1.0" a="1.0" />
+			<texture src="images/wood.jpg" />
+		</side>
+		<side name="back">
+			<color r="0.95" g="0.95" b="0.95" a="1.0" />
+		</side>
+		<vertex x="-5.0" y="77.5"  z="-180.0" s="0.0" t="0.0" />
+		<vertex x="-5.0" y="82.5"  z="-180.0" s="0.0" t="1.0" />
+		<vertex x="50.0" y="110.0" z="-180.0" s="3.0" t="1.0" />
+		<vertex x="50.0" y="105.0" z="-180.0" s="3.0" t="0.0" />
+		<normal x="0.0" y="0.0" z="-1.0" />
+	</polygon>
+	<polygon name="roof right back trim">
+		<side name="front">
+			<color r="1.0" g="1.0" b="1.0" a="1.0" />
+			<texture src="images/wood.jpg" />
+		</side>
+		<side name="back">
+			<color r="0.95" g="0.95" b="0.95" a="1.0" />
+		</side>
+		<vertex x="50.0"  y="105.0" z="-180.0" s="0.0" t="0.0" />
+		<vertex x="50.0"  y="110.0" z="-180.0" s="0.0" t="1.0" />
+		<vertex x="105.0" y="82.5"  z="-180.0" s="3.0" t="1.0" />
+		<vertex x="105.0" y="77.5"  z="-180.0" s="3.0" t="0.0" />
+		<normal x="0.0" y="0.0" z="-1.0" />
+	</polygon>
+	<polygon name="roof left trim">
+		<side name="front">
+			<color r="1.0" g="1.0" b="1.0" a="1.0" />
+			<texture src="images/wood.jpg" />
+		</side>
+		<side name="back">
+			<color r="0.95" g="0.95" b="0.95" a="1.0" />
+		</side>
+		<vertex x="-5.0" y="77.5" z="-180.0" s="0.0" t="0.0" />
+		<vertex x="-5.0" y="77.5" z="5.0"    s="5.0" t="0.0" />
+		<vertex x="-5.0" y="82.5" z="5.0"    s="5.0" t="1.0" />
+		<vertex x="-5.0" y="82.5" z="-180.0" s="0.0" t="1.0" />
+		<normal x="-1.0" y="0.0" z="0.0" />
+	</polygon>
+	<polygon name="roof right trim">
+		<side name="front">
+			<color r="1.0" g="1.0" b="1.0" a="1.0" />
+			<texture src="images/wood.jpg" />
+		</side>
+		<side name="back">
+			<color r="0.95" g="0.95" b="0.95" a="1.0" />
+		</side>
+		<vertex x="105.0" y="77.5" z="5.0"    s="0.0" t="0.0" />
+		<vertex x="105.0" y="77.5" z="-180.0" s="5.0" t="0.0" />
+		<vertex x="105.0" y="82.5" z="-180.0" s="5.0" t="1.0" />
+		<vertex x="105.0" y="82.5" z="5.0"    s="0.0" t="1.0" />
+		<normal x="1.0" y="0.0" z="0.0" />
+	</polygon>
+	<polygon name="roof outer left side">
+		<side name="front">
+			<color r="1.0" g="1.0" b="1.0" a="1.0" />
+			<texture src="images/roofing.jpg" />
+		</side>
+		<side name="back">
+			<color r="0.95" g="0.95" b="0.95" a="1.0" />
+		</side>
+		<vertex x="-5.0"  y="82.5" z="-180.0" s="0.0" t="1.62" />
+		<vertex x="-5.0"  y="82.5" z="5.0"    s="2.0" t="1.62" />
+		<vertex x="50.0" y="110.0" z="5.0"    s="2.0" t="0.0" />
+		<vertex x="50.0" y="110.0" z="-180.0" s="0.0" t="0.0" />
+		<normal x="-0.25" y="0.75" z="0.0" />
+	</polygon>
+	<polygon name="roof inner left side">
+		<side name="front">
+			<color r="0.5" g="0.3" b="0.1" a="1.0" />
+		</side>
+		<side name="back">
+			<color r="0.2" g="0.1" b="0.0" a="1.0" />
+		</side>
+		<vertex x="-5.0" y="77.5"  z="5.0" />
+		<vertex x="50.0" y="105.0" z="5.0" />
+		<vertex x="50.0" y="105.0" z="-180.0" />
+		<vertex x="-5.0" y="77.5"  z="-180.0" />
+		<normal x="0.25" y="-0.75" z="0.0" />
+	</polygon>
+	<polygon name="roof outer right side">
+		<side name="front">
+			<color r="1.0" g="1.0" b="1.0" a="1.0" />
+			<texture src="images/roofing.jpg" />
+		</side>
+		<side name="back">
+			<color r="0.95" g="0.95" b="0.95" a="1.0" />
+		</side>
+		<vertex x="105.0" y="82.5"  z="5.0"    s="0.0" t="0.0" />
+		<vertex x="105.0" y="82.5"  z="-180.0" s="2.0" t="0.0" />
+		<vertex x="50.0"  y="110.0" z="-180.0" s="2.0" t="1.62" />
+		<vertex x="50.0"  y="110.0" z="5.0"    s="0.0" t="1.62" />
+		<normal x="0.25" y="0.75" z="0.0" />
+	</polygon>
+	<polygon name="roof inner right side">
+		<side name="front">
+			<color r="0.5" g="0.3" b="0.1" a="1.0" />
+		</side>
+		<side name="back">
+			<color r="0.2" g="0.1" b="0.0" a="1.0" />
+		</side>
+		<vertex x="105.0" y="77.5"  z="5.0" />
+		<vertex x="105.0" y="77.5"  z="-180.0" />
+		<vertex x="50.0"  y="105.0" z="-180.0" />
+		<vertex x="50.0"  y="105.0" z="5.0" />
+		<normal x="-0.25" y="-0.75" z="0.0" />
+	</polygon>
+
+	<!-- ************************* WALLS ************************* -->
+	<!-- LEFT WALL -->
+	<polygon name="left wall outside">
+		<side name="front">
+			<color r="1.0" g="1.0" b="1.0" a="1.0" />
+			<texture src="images/brick.jpg" />
+		</side>
+		<side name="back">
+			<color r="0.0" g="0.0" b="0.0" a="1.0" />
+		</side>
+		<vertex x="0.0" y="0.0"  z="-175.0" s="0.0"  t="0.0" />
+		<vertex x="0.0" y="0.0"  z="0.0"    s="10.9" t="0.0" />
+		<vertex x="0.0" y="80.0" z="0.0"    s="10.9" t="5.0" />
+		<vertex x="0.0" y="80.0" z="-175.0" s="0.0"  t="5.0" />
+		<normal x="-1.0" y="0.0" z="0.0" />
+	</polygon>
+	<polygon name="left wall inside">
+		<side name="front">
+			<color r="1.0" g="1.0" b="0.9" a="1.0" />
+		</side>
+		<side name="back">
+			<color r="0.80" g="0.80" b="0.80" a="1.0" />
+		</side>
+		<vertex x="5.0" y="0.0"  z="-170.0" />
+		<vertex x="5.0" y="0.0"  z="-5.0"  />
+		<vertex x="5.0" y="82.5" z="-5.0"  />
+		<vertex x="5.0" y="82.5" z="-170.0" />
+		<normal x="1.0" y="0.0" z="0.0" />
+	</polygon>
+
+	<!-- RIGHT WALL -->
+	<polygon name="right wall outside">
+		<side name="front">
+			<color r="1.0" g="1.0" b="1.0" a="1.0" />
+			<texture src="images/brick.jpg" />
+		</side>
+		<side name="back">
+			<color r="0.0" g="0.0" b="0.0" a="1.0" />
+		</side>
+		<vertex x="100.0" y="0.0"  z="0.0"    s="0.0"  t="0.0" />
+		<vertex x="100.0" y="0.0"  z="-175.0" s="10.9" t="0.0" />
+		<vertex x="100.0" y="80.0" z="-175.0" s="10.9" t="5.0" />
+		<vertex x="100.0" y="80.0" z="0.0"    s="0.0"  t="5.0" />
+		<normal x="1.0" y="0.0" z="0.0" />
+	</polygon>
+	<polygon name="right wall inside">
+		<side name="front">
+			<color r="1.0" g="1.0" b="0.9" a="1.0" />
+		</side>
+		<side name="back">
+			<color r="0.8" g="0.8" b="0.8" a="1.0" />
+		</side>
+		<vertex x="95.0" y="0.0"  z="-5.0"  />
+		<vertex x="95.0" y="0.0"  z="-170.0" />
+		<vertex x="95.0" y="82.5" z="-170.0" />
+		<vertex x="95.0" y="82.5" z="-5.0"  />
+		<normal x="-1.0" y="0.0" z="0.0" />
+	</polygon>
+
+	<!-- BACK WALL -->
+	<polygon name="back wall outside">
+		<side name="front">
+			<color r="1.0" g="1.0" b="1.0" a="1.0" />
+			<texture src="images/brick.jpg" />
+		</side>
+		<side name="back">
+			<color r="0.0" g="0.0" b="0.0" a="1.0" />
+		</side>
+		<vertex x="0.0"   y="0.0"   z="-175.0" s="0.0"  t="0.0" />
+		<vertex x="0.0"   y="80.0"  z="-175.0" s="0.0"  t="5.0" />
+ 		<vertex x="50.0"  y="105.0" z="-175.0" s="3.11" t="6.55" />
+		<vertex x="100.0" y="80.0"  z="-175.0" s="6.25" t="5.0" />
+		<vertex x="100.0" y="0.0"   z="-175.0" s="6.25" t="0.0" />
+		<normal x="0.0" y="0.0" z="-1.0" />
+	</polygon>
+	<polygon name="back wall inside">
+		<side name="front">
+			<color r="1.0" g="1.0" b="0.9" a="1.0" />
+		</side>
+		<side name="back">
+			<color r="0.6" g="0.6" b="0.6" a="1.0" />
+		</side>
+		<vertex x="5.0"  y="0.0"   z="-170.0" />
+		<vertex x="5.0"  y="82.5"  z="-170.0" />
+ 		<vertex x="50.0" y="105.0" z="-170.0" />
+		<vertex x="95.0" y="82.5"  z="-170.0" />
+		<vertex x="95.0" y="0.0"   z="-170.0" />
+		<normal x="0.0" y="0.0" z="1.0" />
+	</polygon>
+
+	<!-- FRONT WALL OUTSIDE PLANE -->
+	<polygon name="front wall top">
+		<side name="front">
+			<color r="1.0" g="1.0" b="1.0" a="1.0" />
+			<texture src="images/brick.jpg" />
+		</side>
+		<side name="back">
+			<color r="0.80" g="0.80" b="0.80" a="1.0" />
+		</side>
+		<vertex x="0.0"   y="50.0"  z="0.0" s="0.0" t="3.11" />
+		<vertex x="100.0" y="50.0"  z="0.0" s="6.7" t="3.11" />
+		<vertex x="100.0" y="80.0"  z="0.0" s="6.7" t="4.99" />
+		<vertex x="50.0"  y="105.0" z="0.0" s="3.3" t="6.55" />
+		<vertex x="0.0"   y="80.0"  z="0.0" s="0.0" t="4.99" />
+		<normal x="0.0" y="0.0" z="1.0" />
+	</polygon>
+	<polygon name="front wall above left window">
+		<side name="front">
+			<color r="1.0" g="1.0" b="1.0" a="1.0" />
+			<texture src="images/brick.jpg" />
+		</side>
+		<side name="back">
+			<color r="0.80" g="0.80" b="0.80" a="1.0" />
+		</side>
+		<vertex x="0.0"  y="45.0" z="0.0" s="0.0" t="2.81" />
+		<vertex x="40.0" y="45.0" z="0.0" s="2.7" t="2.81" />
+		<vertex x="40.0" y="50.0" z="0.0" s="2.7" t="3.11" />
+		<vertex x="0.0"  y="50.0" z="0.0" s="0.0" t="3.11" />
+		<normal x="0.0" y="0.0" z="1.0" />
+	</polygon>
+	<polygon name="front wall above right window">
+		<side name="front">
+			<color r="1.0" g="1.0" b="1.0" a="1.0" />
+			<texture src="images/brick.jpg" />
+		</side>
+		<side name="back">
+			<color r="0.80" g="0.80" b="0.80" a="1.0" />
+		</side>
+		<vertex x="60.0"  y="45.0" z="0.0" s="0.0" t="2.81" />
+		<vertex x="100.0" y="45.0" z="0.0" s="2.7" t="2.81" />
+		<vertex x="100.0" y="50.0" z="0.0" s="2.7" t="3.11" />
+		<vertex x="60.0"  y="50.0" z="0.0" s="0.0" t="3.11" />
+		<normal x="0.0" y="0.0" z="1.0" />
+	</polygon>
+	<polygon name="front wall below left window">
+		<side name="front">
+			<color r="1.0" g="1.0" b="1.0" a="1.0" />
+			<texture src="images/brick.jpg" />
+		</side>
+		<side name="back">
+			<color r="0.80" g="0.80" b="0.80" a="1.0" />
+		</side>
+		<vertex x="0.0"  y="0.0"  z="0.0" s="0.0" t="0.0" />
+		<vertex x="40.0" y="0.0"  z="0.0" s="2.7" t="0.0" />
+		<vertex x="40.0" y="20.0" z="0.0" s="2.7" t="1.25" />
+		<vertex x="0.0"  y="20.0" z="0.0" s="0.0" t="1.25" />
+		<normal x="0.0" y="0.0" z="1.0" />
+	</polygon>
+	<polygon name="front wall below right window">
+		<side name="front">
+			<color r="1.0" g="1.0" b="1.0" a="1.0" />
+			<texture src="images/brick.jpg" />
+		</side>
+		<side name="back">
+			<color r="0.80" g="0.80" b="0.80" a="1.0" />
+		</side>
+		<vertex x="60.0"  y="0.0"  z="0.0" s="0.0" t="0.0" />
+		<vertex x="100.0" y="0.0"  z="0.0" s="2.7" t="0.0" />
+		<vertex x="100.0" y="20.0" z="0.0" s="2.7" t="1.25" />
+		<vertex x="60.0"  y="20.0" z="0.0" s="0.0" t="1.25" />
+		<normal x="0.0" y="0.0" z="1.0" />
+	</polygon>
+	<polygon name="front wall to left of left window">
+		<side name="front">
+			<color r="1.0" g="1.0" b="1.0" a="1.0" />
+			<texture src="images/brick.jpg" />
+		</side>
+		<side name="back">
+			<color r="0.80" g="0.80" b="0.80" a="1.0" />
+		</side>
+		<vertex x="0.0"  y="20.0" z="0.0" s="0.0"  t="1.25" />
+		<vertex x="10.0" y="20.0" z="0.0" s="0.66" t="1.25" />
+		<vertex x="10.0" y="45.0" z="0.0" s="0.66" t="2.81" />
+		<vertex x="0.0"  y="45.0" z="0.0" s="0.0"  t="2.81" />
+		<normal x="0.0" y="0.0" z="1.0" />
+	</polygon>
+	<polygon name="front wall to right of left window">
+		<side name="front">
+			<color r="1.0" g="1.0" b="1.0" a="1.0" />
+			<texture src="images/brick.jpg" />
+		</side>
+		<side name="back">
+			<color r="0.80" g="0.80" b="0.80" a="1.0" />
+		</side>
+		<vertex x="30.0" y="20.0" z="0.0" s="0.0"  t="1.25" />
+		<vertex x="40.0" y="20.0" z="0.0" s="0.66" t="1.25" />
+		<vertex x="40.0" y="45.0" z="0.0" s="0.66" t="2.81" />
+		<vertex x="30.0" y="45.0" z="0.0" s="0.0"  t="2.81" />
+		<normal x="0.0" y="0.0" z="1.0" />
+	</polygon>
+	<polygon name="front wall to left of right window">
+		<side name="front">
+			<color r="1.0" g="1.0" b="1.0" a="1.0" />
+			<texture src="images/brick.jpg" />
+		</side>
+		<side name="back">
+			<color r="0.80" g="0.80" b="0.80" a="1.0" />
+		</side>
+		<vertex x="60.0" y="20.0" z="0.0" s="0.0"  t="1.25" />
+		<vertex x="70.0" y="20.0" z="0.0" s="0.66" t="1.25" />
+		<vertex x="70.0" y="45.0" z="0.0" s="0.66" t="2.81" />
+		<vertex x="60.0" y="45.0" z="0.0" s="0.0"  t="2.81" />
+		<normal x="0.0" y="0.0" z="1.0" />
+	</polygon>
+	<polygon name="front wall to right of right window">
+		<side name="front">
+			<color r="1.0" g="1.0" b="1.0" a="1.0" />
+			<texture src="images/brick.jpg" />
+		</side>
+		<side name="back">
+			<color r="0.80" g="0.80" b="0.80" a="1.0" />
+		</side>
+		<vertex x="90.0"  y="20.0" z="0.0" s="0.0"  t="1.25" />
+		<vertex x="100.0" y="20.0" z="0.0" s="0.66" t="1.25" />
+		<vertex x="100.0" y="45.0" z="0.0" s="0.66" t="2.81" />
+		<vertex x="90.0"  y="45.0" z="0.0" s="0.0"  t="2.81" />
+		<normal x="0.0" y="0.0" z="1.0" />
+	</polygon>
+
+	<!-- FRONT WALL INSIDE PLANE -->
+	<polygon name="front wall top">
+		<side name="front">
+			<color r="0.0" g="0.0" b="0.0" a="1.0" />
+		</side>
+		<side name="back">
+			<color r="0.80" g="0.80" b="0.80" a="1.0" />
+		</side>
+		<vertex x="5.0"  y="50.0"  z="-5.0" />
+		<vertex x="95.0" y="50.0"  z="-5.0" />
+		<vertex x="95.0" y="82.5"  z="-5.0" />
+		<vertex x="50.0" y="105.0" z="-5.0" />
+		<vertex x="5.0"  y="82.5"  z="-5.0" />
+		<normal x="0.0" y="0.0" z="-1.0" />
+	</polygon>
+	<polygon name="front wall above left window">
+		<side name="front">
+			<color r="0.0" g="0.0" b="0.0" a="1.0" />
+		</side>
+		<side name="back">
+			<color r="0.80" g="0.80" b="0.80" a="1.0" />
+		</side>
+		<vertex x="5.0"  y="45.0" z="-5.0" />
+		<vertex x="40.0" y="45.0" z="-5.0" />
+		<vertex x="40.0" y="50.0" z="-5.0" />
+		<vertex x="5.0"  y="50.0" z="-5.0" />
+		<normal x="0.0" y="0.0" z="-1.0" />
+	</polygon>
+	<polygon name="front wall above right window">
+		<side name="front">
+			<color r="0.0" g="0.0" b="0.0" a="1.0" />
+		</side>
+		<side name="back">
+			<color r="0.80" g="0.80" b="0.80" a="1.0" />
+		</side>
+		<vertex x="60.0" y="45.0" z="-5.0" />
+		<vertex x="95.0" y="45.0" z="-5.0" />
+		<vertex x="95.0" y="50.0" z="-5.0" />
+		<vertex x="60.0" y="50.0" z="-5.0" />
+		<normal x="0.0" y="0.0" z="-1.0" />
+	</polygon>
+	<polygon name="front wall below left window">
+		<side name="front">
+			<color r="0.0" g="0.0" b="0.0" a="1.0" />
+		</side>
+		<side name="back">
+			<color r="0.80" g="0.80" b="0.80" a="1.0" />
+		</side>
+		<vertex x="5.0"  y="0.0"  z="-5.0" />
+		<vertex x="40.0" y="0.0"  z="-5.0" />
+		<vertex x="40.0" y="20.0" z="-5.0" />
+		<vertex x="5.0"  y="20.0" z="-5.0" />
+		<normal x="0.0" y="0.0" z="-1.0" />
+	</polygon>
+	<polygon name="front wall below right window">
+		<side name="front">
+			<color r="0.0" g="0.0" b="0.0" a="1.0" />
+		</side>
+		<side name="back">
+			<color r="0.80" g="0.80" b="0.80" a="1.0" />
+		</side>
+		<vertex x="60.0" y="0.0"  z="-5.0" />
+		<vertex x="95.0" y="0.0"  z="-5.0" />
+		<vertex x="95.0" y="20.0" z="-5.0" />
+		<vertex x="60.0" y="20.0" z="-5.0" />
+		<normal x="0.0" y="0.0" z="-1.0" />
+	</polygon>
+	<polygon name="front wall to left of left window">
+		<side name="front">
+			<color r="0.0" g="0.0" b="0.0" a="1.0" />
+		</side>
+		<side name="back">
+			<color r="0.80" g="0.80" b="0.80" a="1.0" />
+		</side>
+		<vertex x="5.0"  y="20.0" z="-5.0" />
+		<vertex x="10.0" y="20.0" z="-5.0" />
+		<vertex x="10.0" y="45.0" z="-5.0" />
+		<vertex x="5.0"  y="45.0" z="-5.0" />
+		<normal x="0.0" y="0.0" z="-1.0" />
+	</polygon>
+	<polygon name="front wall to right of left window">
+		<side name="front">
+			<color r="0.0" g="0.0" b="0.0" a="1.0" />
+		</side>
+		<side name="back">
+			<color r="0.80" g="0.80" b="0.80" a="1.0" />
+		</side>
+		<vertex x="30.0" y="20.0" z="-5.0" />
+		<vertex x="40.0" y="20.0" z="-5.0" />
+		<vertex x="40.0" y="45.0" z="-5.0" />
+		<vertex x="30.0" y="45.0" z="-5.0" />
+		<normal x="0.0" y="0.0" z="-1.0" />
+	</polygon>
+	<polygon name="front wall to left of right window">
+		<side name="front">
+			<color r="0.0" g="0.0" b="0.0" a="1.0" />
+		</side>
+		<side name="back">
+			<color r="0.80" g="0.80" b="0.80" a="1.0" />
+		</side>
+		<vertex x="60.0" y="20.0" z="-5.0" />
+		<vertex x="70.0" y="20.0" z="-5.0" />
+		<vertex x="70.0" y="45.0" z="-5.0" />
+		<vertex x="60.0" y="45.0" z="-5.0" />
+		<normal x="0.0" y="0.0" z="-1.0" />
+	</polygon>
+	<polygon name="front wall to right of right window">
+		<side name="front">
+			<color r="0.0" g="0.0" b="0.0" a="1.0" />
+		</side>
+		<side name="back">
+			<color r="0.80" g="0.80" b="0.80" a="1.0" />
+		</side>
+		<vertex x="90.0" y="20.0" z="-5.0" />
+		<vertex x="95.0" y="20.0" z="-5.0" />
+		<vertex x="95.0" y="45.0" z="-5.0" />
+		<vertex x="90.0" y="45.0" z="-5.0" />
+		<normal x="0.0" y="0.0" z="-1.0" />
+	</polygon>
+
+	<!-- DOOR TRIM -->
+	<polygon name="left door trim">
+		<side name="front">
+			<color r="0.3" g="0.3" b="0.3" a="1.0" />
+		</side>
+		<side name="back">
+			<color r="0.80" g="0.80" b="0.80" a="1.0" />
+		</side>
+		<vertex x="40.0" y="0.0"  z="0.0" />
+		<vertex x="40.0" y="0.0"  z="-5.0" />
+		<vertex x="40.0" y="50.0" z="-5.0" />
+		<vertex x="40.0" y="50.0" z="0.0" />
+		<normal x="1.0" y="0.0" z="0.0" />
+	</polygon>
+	<polygon name="right door trim">
+		<side name="front">
+			<color r="0.3" g="0.3" b="0.3" a="1.0" />
+		</side>
+		<side name="back">
+			<color r="0.80" g="0.80" b="0.80" a="1.0" />
+		</side>
+		<vertex x="60.0" y="0.0"  z="-5.0" />
+		<vertex x="60.0" y="0.0"  z="0.0" />
+		<vertex x="60.0" y="50.0" z="0.0" />
+		<vertex x="60.0" y="50.0" z="-5.0" />
+		<normal x="-1.0" y="0.0" z="0.0" />
+	</polygon>
+	<polygon name="upper door trim">
+		<side name="front">
+			<color r="0.2" g="0.2" b="0.2" a="1.0" />
+		</side>
+		<side name="back">
+			<color r="0.80" g="0.80" b="0.80" a="1.0" />
+		</side>
+		<vertex x="40.0" y="50.0" z="-5.0" />
+		<vertex x="60.0" y="50.0" z="-5.0" />
+		<vertex x="60.0" y="50.0" z="0.0" />
+		<vertex x="40.0" y="50.0" z="0.0" />
+		<normal x="0.0" y="-1.0" z="0.0" />
+	</polygon>
+
+	<!-- LEFT WINDOW TRIM -->
+	<polygon name="left left window trim">
+		<side name="front">
+			<color r="0.3" g="0.3" b="0.3" a="1.0" />
+		</side>
+		<side name="back">
+			<color r="0.80" g="0.80" b="0.80" a="1.0" />
+		</side>
+		<vertex x="10.0" y="20.0" z="0.0" />
+		<vertex x="10.0" y="20.0" z="-5.0" />
+		<vertex x="10.0" y="45.0" z="-5.0" />
+		<vertex x="10.0" y="45.0" z="0.0" />
+		<normal x="1.0" y="0.0" z="0.0" />
+	</polygon>
+	<polygon name="right left window trim">
+		<side name="front">
+			<color r="0.3" g="0.3" b="0.3" a="1.0" />
+		</side>
+		<side name="back">
+			<color r="0.80" g="0.80" b="0.80" a="1.0" />
+		</side>
+		<vertex x="30.0" y="20.0" z="-5.0" />
+		<vertex x="30.0" y="20.0" z="0.0" />
+		<vertex x="30.0" y="45.0" z="0.0" />
+		<vertex x="30.0" y="45.0" z="-5.0" />
+		<normal x="-1.0" y="0.0" z="0.0" />
+	</polygon>
+	<polygon name="top left window trim">
+		<side name="front">
+			<color r="0.2" g="0.2" b="0.2" a="1.0" />
+		</side>
+		<side name="back">
+			<color r="0.80" g="0.80" b="0.80" a="1.0" />
+		</side>
+		<vertex x="10.0" y="45.0" z="0.0" />
+		<vertex x="10.0" y="45.0" z="-5.0" />
+		<vertex x="30.0" y="45.0" z="-5.0" />
+		<vertex x="30.0" y="45.0" z="0.0" />
+		<normal x="0.0" y="-1.0" z="0.0" />
+	</polygon>
+	<polygon name="bottom left window trim">
+		<side name="front">
+			<color r="0.35" g="0.35" b="0.35" a="1.0" />
+		</side>
+		<side name="back">
+			<color r="0.80" g="0.80" b="0.80" a="1.0" />
+		</side>
+		<vertex x="10.0" y="20.0" z="-5.0" />
+		<vertex x="10.0" y="20.0" z="0.0" />
+		<vertex x="30.0" y="20.0" z="0.0" />
+		<vertex x="30.0" y="20.0" z="-5.0" />
+		<normal x="0.0" y="1.0" z="0.0" />
+	</polygon>
+
+	<!-- RIGHT WINDOW TRIM -->
+	<polygon name="left right window trim">
+		<side name="front">
+			<color r="0.3" g="0.3" b="0.3" a="1.0" />
+		</side>
+		<side name="back">
+			<color r="0.80" g="0.80" b="0.80" a="1.0" />
+		</side>
+		<vertex x="70.0" y="20.0" z="0.0" />
+		<vertex x="70.0" y="20.0" z="-5.0" />
+		<vertex x="70.0" y="45.0" z="-5.0" />
+		<vertex x="70.0" y="45.0" z="0.0" />
+		<normal x="1.0" y="0.0" z="0.0" />
+	</polygon>
+	<polygon name="right right window trim">
+		<side name="front">
+			<color r="0.3" g="0.3" b="0.3" a="1.0" />
+		</side>
+		<side name="back">
+			<color r="0.80" g="0.80" b="0.80" a="1.0" />
+		</side>
+		<vertex x="90.0" y="20.0" z="-5.0" />
+		<vertex x="90.0" y="20.0" z="0.0" />
+		<vertex x="90.0" y="45.0" z="0.0" />
+		<vertex x="90.0" y="45.0" z="-5.0" />
+		<normal x="-1.0" y="0.0" z="0.0" />
+	</polygon>
+	<polygon name="top right window trim">
+		<side name="front">
+			<color r="0.2" g="0.2" b="0.2" a="1.0" />
+		</side>
+		<side name="back">
+			<color r="0.80" g="0.80" b="0.80" a="1.0" />
+		</side>
+		<vertex x="70.0" y="45.0" z="0.0" />
+		<vertex x="70.0" y="45.0" z="-5.0" />
+		<vertex x="90.0" y="45.0" z="-5.0" />
+		<vertex x="90.0" y="45.0" z="0.0" />
+		<normal x="0.0" y="-1.0" z="0.0" />
+	</polygon>
+	<polygon name="bottom right window trim">
+		<side name="front">
+			<color r="0.35" g="0.35" b="0.35" a="1.0" />
+		</side>
+		<side name="back">
+			<color r="0.80" g="0.80" b="0.80" a="1.0" />
+		</side>
+		<vertex x="70.0" y="20.0" z="-5.0" />
+		<vertex x="70.0" y="20.0" z="0.0" />
+		<vertex x="90.0" y="20.0" z="0.0" />
+		<vertex x="90.0" y="20.0" z="-5.0" />
+		<normal x="0.0" y="1.0" z="0.0" />
+	</polygon>
+
+	<!-- ************************* FLOOR ************************* -->
+	<polygon name="floor">
+		<side name="front">
+			<color r="1.0" g="1.0" b="1.0" a="1.0" />
+			<texture src="images/concrete.jpg" />
+		</side>
+		<side name="back">
+			<color r="0.5" g="0.5" b="0.5" a="1.0" />
+		</side>
+		<vertex x="0.0"   y="0.0" z="0.0"    s="0.0" t="0.0" />
+		<vertex x="100.0" y="0.0" z="0.0"    s="5.0" t="0.0" />
+		<vertex x="100.0" y="0.0" z="-175.0" s="5.0" t="5.0" />
+		<vertex x="0.0"   y="0.0" z="-175.0" s="0.0" t="5.0" />
+		<normal x="0.0" y="1.0" z="0.0" />
+	</polygon>
+
+	<!-- ************************* GROUND ************************* -->
+	<polygon name="ground top">
+		<side name="front">
+			<color r="1.0" g="1.0" b="1.0" a="1.0" />
+			<texture src="images/grass.jpg" />
+		</side>
+		<side name="back">
+			<color r="0.0" g="0.3" b="0.0" a="1.0" />
+		</side>
+		<vertex x="-50" y="-0.1" z="50.0"   s="0.0" t="0.0" />
+		<vertex x="150" y="-0.1" z="50.0"   s="5.0" t="0.0" />
+		<vertex x="150" y="-0.1" z="-225.0" s="5.0" t="5.0" />
+		<vertex x="-50" y="-0.1" z="-225.0" s="0.0" t="5.0" />
+		<normal x="0.0" y="1.0" z="0.0" />
+	</polygon>
+	<polygon name="ground bottom">
+		<side name="front">
+			<color r="0.0" g="0.3" b="0.0" a="1.0" />
+		</side>
+		<side name="back">
+			<color r="0.5" g="0.4" b="0.2" a="1.0" />
+		</side>
+		<vertex x="-50" y="-5.1" z="50.0" />
+		<vertex x="150" y="-5.1" z="50.0" />
+		<vertex x="150" y="-5.1" z="-225.0" />
+		<vertex x="-50" y="-5.1" z="-225.0" />
+		<normal x="0.0" y="-1.0" z="0.0" />
+	</polygon>
+	<polygon name="ground front">
+		<side name="front">
+			<color r="0.5" g="0.4" b="0.2" a="1.0" />
+		</side>
+		<side name="back">
+			<color r="0.0" g="0.3" b="0.0" a="1.0" />
+		</side>
+		<vertex x="-50" y="-5.1" z="50.0" />
+		<vertex x="150" y="-5.1" z="50.0" />
+		<vertex x="150" y="-0.1" z="50.0" />
+		<vertex x="-50" y="-0.1" z="50.0" />
+		<normal x="0.0" y="0.0" z="1.0" />
+	</polygon>
+	<polygon name="ground back">
+		<side name="front">
+			<color r="0.5" g="0.4" b="0.2" a="1.0" />
+		</side>
+		<side name="back">
+			<color r="0.0" g="0.3" b="0.0" a="1.0" />
+		</side>
+		<vertex x="-50" y="-5.1" z="-225.0" />
+		<vertex x="-50" y="-0.1" z="-225.0" />
+		<vertex x="150" y="-0.1" z="-225.0" />
+		<vertex x="150" y="-5.1" z="-225.0" />
+		<normal x="0.0" y="0.0" z="-1.0" />
+	</polygon>
+	<polygon name="ground left">
+		<side name="front">
+			<color r="0.5" g="0.4" b="0.2" a="1.0" />
+		</side>
+		<side name="back">
+			<color r="0.0" g="0.3" b="0.0" a="1.0" />
+		</side>
+		<vertex x="-50" y="-5.1" z="-225.0" />
+		<vertex x="-50" y="-5.1" z="50.0" />
+		<vertex x="-50" y="-0.1" z="50.0" />
+		<vertex x="-50" y="-0.1" z="-225.0" />
+		<normal x="-1.0" y="0.0" z="0.0" />
+	</polygon>
+	<polygon name="ground right">
+		<side name="front">
+			<color r="0.5" g="0.4" b="0.2" a="1.0" />
+		</side>
+		<side name="back">
+			<color r="0.0" g="0.3" b="0.0" a="1.0" />
+		</side>
+		<vertex x="150" y="-5.1" z="50.0" />
+		<vertex x="150" y="-5.1" z="-225.0" />
+		<vertex x="150" y="-0.1" z="-225.0" />
+		<vertex x="150" y="-0.1" z="50.0" />
+		<normal x="1.0" y="0.0" z="0.0" />
+	</polygon>
+</object>
+</scene>

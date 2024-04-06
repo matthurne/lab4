@@ -1,0 +1,57 @@
+# Project: Lab4
+
+CPP  = g++
+CC   = gcc
+
+OBJ  = Color.o main.o Point.o Poly.o Renderer.o SceneParser.o Camera.o GameTimer.o
+LINKOBJ  = $(OBJ)
+
+LIBS = -lxml++-2.6 -lxml2 -lpthread -lz -lm -lglibmm-2.4 -lgobject-2.0 -lsigc-2.0 -lglib-2.0 -L/usr/lib -lSDL -lpthread -lSDL_image -lGL -lGLU
+
+INCS = -I/usr/include/libxml++-2.6 -I/usr/lib/libxml++-2.6/include -I/usr/include/libxml2 -I/usr/include/glibmm-2.4 -I/usr/lib/glibmm-2.4/include -I/usr/include/sigc++-2.0 -I/usr/lib/sigc++-2.0/include -I/usr/include/glib-2.0 -I/usr/lib/glib-2.0/include -I/usr/include/SDL
+
+CXXINCS = $(INCS)
+BIN  = lab4
+BINDIR = ../bin
+
+CXXFLAGS = $(CXXINCS) -D_REENTRANT
+CFLAGS = $(INCS) -D_REENTRANT
+
+RM = rm -f
+MV = mv
+
+.PHONY: all all-before all-after clean clean-custom
+
+all: all-before $(BIN) all-after
+
+
+clean: clean-custom
+	${RM} $(OBJ)
+
+$(BIN): $(OBJ)
+	$(CPP) -o $(BIN) $(LIBS) $(LINKOBJ)
+	$(MV) $(BIN) $(BINDIR)
+
+Color.o: Color.cc
+	$(CPP) -c $(CXXFLAGS) Color.cc
+
+main.o: main.cc
+	$(CPP) -c $(CXXFLAGS) main.cc
+
+Point.o: Point.cc
+	$(CPP) -c $(CXXFLAGS) Point.cc
+
+Poly.o: Poly.cc
+	$(CPP) -c $(CXXFLAGS) Poly.cc
+
+Renderer.o: Renderer.cc
+	$(CPP) -c $(CXXFLAGS) Renderer.cc
+
+SceneParser.o: SceneParser.cc
+	$(CPP) -c $(CXXFLAGS) SceneParser.cc
+
+Camera.o: Camera.cc
+	$(CPP) -c $(CXXFLAGS) Camera.cc
+
+GameTimer.o: GameTimer.cc
+	$(CPP) -c $(CXXFLAGS) GameTimer.cc

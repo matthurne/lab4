@@ -1,0 +1,53 @@
+<?xml version="1.1" ?>
+<scene version="1.0" date="26 October 2005">
+<object name="simple">
+	<polygon name="front">
+		<side name="front">
+			<color r="0.5" g="0.5" b="0.5" a="1.0" />
+		</side>
+		<side name="back">			<color r="0.0" g="0.0" b="0.0" a="1.0" />
+		</side>
+		<vertex x="0.0"   y="0.0"   z="0.0" />
+		<vertex x="100.0" y="0.0"   z="0.0" />
+		<vertex x="100.0" y="100.0" z="0.0" />
+		<vertex x="0.0"   y="100.0" z="0.0" />
+		<normal x="0.0" y="0.0" z="1.0" />
+	</polygon>
+	<polygon name="back">
+		<side name="front">
+			<color r="0.6" g="0.6" b="0.6" a="1.0" />
+		</side>
+		<side name="back">			<color r="0.0" g="0.0" b="0.0" a="1.0" />
+		</side>
+		<vertex x="100.0" y="0.0"   z="-100.0" />
+		<vertex x="0.0"   y="0.0"   z="-100.0" />
+		<vertex x="0.0"   y="100.0" z="-100.0" />
+		<vertex x="100.0" y="100.0" z="-100.0" />
+		<normal x="0.0" y="0.0" z="-1.0" />
+	</polygon>
+	<polygon name="left">
+		<side name="front">
+			<color r="0.4" g="0.4" b="0.4" a="1.0" />
+		</side>
+		<side name="back">			<color r="0.0" g="0.0" b="0.0" a="1.0" />
+		</side>
+		<vertex x="0.0" y="0.0"   z="-100.0" />
+		<vertex x="0.0" y="0.0"   z="0.0" />
+		<vertex x="0.0" y="100.0" z="0.0" />
+		<vertex x="0.0" y="100.0" z="-100.0" />
+		<normal x="-1.0" y="0.0" z="0.0" />
+	</polygon>
+	<polygon name="right">
+		<side name="front">
+			<color r="0.7" g="0.7" b="0.7" a="1.0" />
+		</side>
+		<side name="back">			<color r="0.0" g="0.0" b="0.0" a="1.0" />
+		</side>
+		<vertex x="100.0" y="0.0"   z="0.0" />
+		<vertex x="100.0" y="0.0"   z="-100.0" />
+		<vertex x="100.0" y="100.0" z="-100.0" />
+		<vertex x="100.0" y="100.0" z="0.0" />
+		<normal x="1.0" y="0.0" z="0.0" />
+	</polygon>
+</object>
+</scene>
