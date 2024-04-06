@@ -1,3 +1,6 @@
+# History
+This program originated as a lab assignment for Dr. Gene Chase's Fall 2005 CSC 487 course at Messiah College.
+
 # Data Files
 * `bin/scenes/house.xml`
 
