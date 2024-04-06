@@ -1,17 +1,7 @@
-/*
- * Filename:
- * //myfiles/classfiles/StudentFiles/CS/chase/Graphics/MH1252/Lab4/main.cc
- * 
- * Author: Matthew R. Hurne
- * Last Modified: 31 October 2005
- * Version: 1.0
- *
- */
-
 #include <cstdlib>
 #include <iostream>
-#include "SDL.h"
-#include "SDL_opengl.h"
+#include "SDL2/SDL.h"
+#include "SDL2/SDL_opengl.h"
 #include "Point.h"
 #include "Renderer.h"
 #include "GameTimer.h"
@@ -35,25 +25,53 @@ int main( int argc, char* argv[] ) {
 	// Input the arbitrary rotation vector and angle
 	Point rv1, rv2;
 	double rAngle;
-	cout <<
-	       "Enter scene rotation vector (x1 y1 z1): ";
+	// cout <<
+	//        "Enter scene rotation vector (x1 y1 z1): ";
 
-	cin >> rv1.x >> rv1.y >> rv1.z;
-	cout <<
-	       "Enter scene rotation vector (x2 y2 z2): ";
+	// cin >> rv1.x >> rv1.y >> rv1.z;
 
-	cin >> rv2.x >> rv2.y >> rv2.z;
-	cout << "Enter scene rotation angle (in degrees): ";
-	cin >> rAngle;
+	rv1.x = 55;
+	rv1.y = 55;
+	rv1.z = -92.5;
+
+	// cout <<
+	//        "Enter scene rotation vector (x2 y2 z2): ";
+
+	// cin >> rv2.x >> rv2.y >> rv2.z;
+	
+	rv2.x = 56;
+	rv2.y = 56.5;
+	rv2.z = -92.5;
+	
+	// cout << "Enter scene rotation angle (in degrees): ";
+	// cin >> rAngle;
+
+	rAngle = 15;
 
 	// Input initial camera position and look-at-point
 	Point eye, lookAtPt, upVec;
-	cout << "Enter camera's initial position (x y z): ";
-	cin >> eye.x >> eye.y >> eye.z;
-	cout << "Enter camera's initial look-at point (x y z): ";
-	cin >> lookAtPt.x >> lookAtPt.y >> lookAtPt.z;
-	cout << "Enter camera's initial up vector (x y z): ";
-	cin >> upVec.x >> upVec.y >> upVec.z;
+	
+	// cout << "Enter camera's initial position (x y z): ";
+	// cin >> eye.x >> eye.y >> eye.z;
+	
+	eye.x = 55;
+	eye.y = 55;
+	eye.z = 300;
+	
+	// cout << "Enter camera's initial look-at point (x y z): ";
+	// cin >> lookAtPt.x >> lookAtPt.y >> lookAtPt.z;
+	
+	lookAtPt.x = 55;
+	lookAtPt.y = 55;
+	lookAtPt.z = -92.5;
+
+	// cout << "Enter camera's initial up vector (x y z): ";
+	// cin >> upVec.x >> upVec.y >> upVec.z;
+	
+	upVec.x = 0;
+	upVec.y = 1;
+	upVec.z = 0;
+	
 	Camera camera( eye, lookAtPt, upVec );
 
 	// Initialize SDL
@@ -65,17 +83,19 @@ int main( int argc, char* argv[] ) {
 	// Tell SDL what kind of OpenGL surface we want.
 	// Either we'll get a surface at least as "good" as what we ask for, or
 	// SDL_SetVideoMode() will fail
-	SDL_GL_SetAttribute( SDL_GL_RED_SIZE,     8 );
-	SDL_GL_SetAttribute( SDL_GL_GREEN_SIZE,   8 );
-	SDL_GL_SetAttribute( SDL_GL_BLUE_SIZE,    8 );
-	SDL_GL_SetAttribute( SDL_GL_ALPHA_SIZE,   8 );
-	SDL_GL_SetAttribute( SDL_GL_DOUBLEBUFFER, 1 );
-
-	// Set the window caption and icon
-	SDL_WM_SetCaption( "CSC487 - Lab 4", NULL );
+	// SDL_GL_SetAttribute( SDL_GL_RED_SIZE,     8 );
+	// SDL_GL_SetAttribute( SDL_GL_GREEN_SIZE,   8 );
+	// SDL_GL_SetAttribute( SDL_GL_BLUE_SIZE,    8 );
+	// SDL_GL_SetAttribute( SDL_GL_ALPHA_SIZE,   8 );
+	// SDL_GL_SetAttribute( SDL_GL_DOUBLEBUFFER, 1 );
 
 	// Create the OpenGL surface
-	SDL_Surface* screen = SDL_SetVideoMode( 800, 600, 0, SDL_OPENGL );
+	SDL_Window *screen = SDL_CreateWindow("Lab 4",
+                          SDL_WINDOWPOS_UNDEFINED,
+                          SDL_WINDOWPOS_UNDEFINED,
+                          800, 600,
+                          SDL_WINDOW_OPENGL);
+
 	if ( screen == NULL ) {
     	cerr << "Can't set OpenGL mode: " << SDL_GetError() << endl;
     	SDL_Quit();
@@ -163,7 +183,7 @@ int main( int argc, char* argv[] ) {
 		glFlush();
 
 		// Flip the back buffer to the primary
-		SDL_GL_SwapBuffers();
+		SDL_GL_SwapWindow(screen);
 	}
 
 	// Cleanup and exit

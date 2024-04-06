@@ -11,7 +11,7 @@
 #ifndef GUARD_POINT_H
 #define GUARD_POINT_H
 
-#include "GL/gl.h"
+#include "OpenGL/gl.h"
 #include "Color.h"
 
 /**

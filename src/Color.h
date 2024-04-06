@@ -11,7 +11,7 @@
 #ifndef GUARD_COLOR_H
 #define GUARD_COLOR_H
 
-#include "GL/gl.h"
+#include "OpenGL/gl.h"
 
 /**
  * @brief An RGBA color.

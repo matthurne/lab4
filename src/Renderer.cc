@@ -13,8 +13,9 @@
 #include <iostream>
 #include <vector>
 #include <libxml++/libxml++.h>
-#include "SDL.h"
+#include "SDL2/SDL.h"
 #include "SDL_opengl.h"
+#include "OpenGL/glu.h"
 #include "Color.h"
 #include "Point.h"
 #include "Poly.h"

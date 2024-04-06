@@ -1,14 +1,14 @@
 # Project: Lab4
 
-CPP  = g++
-CC   = gcc
+CPP  = clang++ -std=c++11
+CC   = clang
 
 OBJ  = Color.o main.o Point.o Poly.o Renderer.o SceneParser.o Camera.o GameTimer.o
 LINKOBJ  = $(OBJ)
 
-LIBS = -lxml++-2.6 -lxml2 -lpthread -lz -lm -lglibmm-2.4 -lgobject-2.0 -lsigc-2.0 -lglib-2.0 -L/usr/lib -lSDL -lpthread -lSDL_image -lGL -lGLU
+LIBS = -lxml++-2.6 -lxml2 -lpthread -lz -lm -lglibmm-2.4 -lgobject-2.0 -lsigc-2.0 -lglib-2.0 -L/opt/homebrew/lib -lSDL2 -lpthread -lSDL2_image -lGL -lGLU
 
-INCS = -I/usr/include/libxml++-2.6 -I/usr/lib/libxml++-2.6/include -I/usr/include/libxml2 -I/usr/include/glibmm-2.4 -I/usr/lib/glibmm-2.4/include -I/usr/include/sigc++-2.0 -I/usr/lib/sigc++-2.0/include -I/usr/include/glib-2.0 -I/usr/lib/glib-2.0/include -I/usr/include/SDL
+INCS = `pkg-config --cflags sdl2 libxml++-2.6 libxml-2.0 glibmm-2.68 sigc++-2.0 glu`
 
 CXXINCS = $(INCS)
 BIN  = lab4

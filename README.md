@@ -39,10 +39,10 @@ Enter scene rotation vector (x1 y1 z1):  55 55 -92.5
 Enter scene rotation vector (x2 y2 z2):  56 56.5 -92.5
 Enter scene rotation angle (in degrees): 15
 Enter camera’s initial position (x y z): 55 55 300
-Enter camera’s initial look-at point (x y z): 55 55 -92.5 Enter camera’s initial up vector (x y z): 0 1 0
+Enter camera’s initial look-at point (x y z): 55 55 -92.5
+Enter camera’s initial up vector (x y z): 0 1 0
 ```
 
 Produces the following output:
 
 ![image](https://github.com/matthurne/lab4/assets/677354/a7531268-e0fc-4a48-8c14-d47fdc68a0f8)
-

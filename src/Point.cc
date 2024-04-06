@@ -8,7 +8,7 @@
  *
  */
 
-#include "GL/gl.h"
+#include "OpenGL/gl.h"
 #include "Point.h"
 
 Point::Point(GLdouble xx, GLdouble yy, GLdouble zz, GLdouble ss, GLdouble tt)

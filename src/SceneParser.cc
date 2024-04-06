@@ -12,7 +12,7 @@
 #include <cstdlib>
 #include <string>
 #include <libxml++/libxml++.h>
-#include "GL/gl.h"
+#include "OpenGL/gl.h"
 #include "Point.h"
 #include "Poly.h"
 #include "SceneParser.h"

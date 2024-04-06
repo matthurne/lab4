@@ -13,7 +13,7 @@
 
 #include <vector>
 #include <libxml++/libxml++.h> // for Glib::ustring
-#include "SDL.h"
+#include "SDL2/SDL.h"
 #include "SDL_opengl.h"
 #include "Poly.h"
 #include "SceneParser.h"
