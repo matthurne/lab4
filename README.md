@@ -70,4 +70,4 @@ Enter camera’s initial up vector (x y z): 0 1 0
 Those example values are now built into `src/main.cc` (a phone has no standard input). The files in `bin/parameters/` hold other sample values from the original prompt-driven version; they are no longer read.
 
 # License
-[MIT](LICENSE) © 2005-2026 Matthew R. Hurne. The build downloads [pugixml](https://pugixml.org/) (MIT) and links against SDL2 and SDL2_image (zlib), each under its own license. The textures are CC0 from [ambientCG](https://ambientcg.com).
+[MIT](LICENSE) © 2005-2026 Matt Hurne. The build downloads [pugixml](https://pugixml.org/) (MIT) and links against SDL2 and SDL2_image (zlib), each under its own license. The textures are CC0 from [ambientCG](https://ambientcg.com).

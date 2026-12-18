@@ -2,7 +2,7 @@
  * Filename:
  * //myfiles/classfiles/StudentFiles/CS/chase/Graphics/MH1252/Lab4/Point.cc
  * 
- * Author: Matthew R. Hurne
+ * Author: Matt Hurne
  * Last Modified: 23 September 2005
  * Version: 1.0
  *

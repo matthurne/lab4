@@ -3,7 +3,7 @@
  * //myfiles/classfiles/StudentFiles/CS/chase/Graphics/MH1252/Lab4/
  * SceneParser.h
  * 
- * Author: Matthew R. Hurne
+ * Author: Matt Hurne
  * Last Modified: 8 October 2005
  * Version: 2.0
  *
