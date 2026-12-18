@@ -53,7 +53,7 @@ Then open http://localhost:8000/. The page must be served over HTTP (it won't wo
 `.github/workflows/pages.yml` builds the web version and publishes it on every push to `main`. One-time setup: in the repository's **Settings → Pages**, set **Source** to **GitHub Actions**.
 
 # Scenes
-Scene files live in `bin/scenes/` (`house.xml`, `simple.xml`); textures in `bin/images/`. A scene is a list of `<polygon>` elements, each with vertices (position and texture coordinates), a normal, and per-side (`front`/`back`) colors and optional textures.
+Scene files live in `bin/scenes/` (`house.xml`, `simple.xml`); textures in `bin/images/` (CC0, see `bin/images/CREDITS.md`). A scene is a list of `<polygon>` elements, each with vertices (position and texture coordinates), a normal, and per-side (`front`/`back`) colors and optional textures.
 
 # Parameters
 The rotation axis, starting angle and camera used to be typed in at a prompt when the program started:
@@ -70,4 +70,4 @@ Enter camera’s initial up vector (x y z): 0 1 0
 Those example values are now built into `src/main.cc` (a phone has no standard input). The files in `bin/parameters/` hold other sample values from the original prompt-driven version; they are no longer read.
 
 # License
-[MIT](LICENSE) © 2005-2026 Matthew R. Hurne. The build downloads [pugixml](https://pugixml.org/) (MIT) and links against SDL2 and SDL2_image (zlib), each under its own license.
+[MIT](LICENSE) © 2005-2026 Matthew R. Hurne. The build downloads [pugixml](https://pugixml.org/) (MIT) and links against SDL2 and SDL2_image (zlib), each under its own license. The textures are CC0 from [ambientCG](https://ambientcg.com).

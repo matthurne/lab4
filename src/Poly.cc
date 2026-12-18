@@ -68,7 +68,7 @@ GLuint Poly::loadTexture( string filename ) {
 	glBindTexture( GL_TEXTURE_2D, glTexture );
 
 	// Set texture filtering, clamping/repeating options
-	glTexParameteri( GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_LINEAR );
+	glTexParameteri( GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_LINEAR_MIPMAP_LINEAR );
 	glTexParameteri( GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_LINEAR );
 	glTexParameteri( GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_REPEAT );
 	glTexParameteri( GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, GL_REPEAT );
@@ -89,6 +89,9 @@ GLuint Poly::loadTexture( string filename ) {
 	// Load the texture data into video memory
 	glTexImage2D( GL_TEXTURE_2D, 0, GL_RGBA, rgba->w, rgba->h, 0,
 	              GL_RGBA, GL_UNSIGNED_BYTE, rgba->pixels );
+
+	// Detailed textures shimmer (moire) when shrunk on screen without mipmaps
+	glGenerateMipmap( GL_TEXTURE_2D );
 
 	// We don't need this anymore
 	SDL_FreeSurface( rgba );
