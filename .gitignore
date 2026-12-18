@@ -112,3 +112,7 @@ Thumbs.db
 *.pdb
 *.opendb
 *.db
+
+/build/
+/bin/lab4
+/build-web/

@@ -2,7 +2,7 @@
  * Filename:
  * //myfiles/classfiles/StudentFiles/CS/chase/Graphics/MH1252/Lab4/Renderer.h
  * 
- * Author: Matthew R. Hurne
+ * Author: Matt Hurne
  * Last Modified: 26 October 2005
  * Version: 1.0
  *
@@ -12,9 +12,10 @@
 #define GUARD_RENDERER_H
 
 #include <vector>
-#include <libxml++/libxml++.h> // for Glib::ustring
+#include <string>
 #include "SDL2/SDL.h"
-#include "SDL_opengl.h"
+#include "GLHeaders.h"
+#include "Mat4.h"
 #include "Poly.h"
 #include "SceneParser.h"
 #include "Camera.h"
@@ -44,7 +45,7 @@ class Renderer {
 		 *         loaded: -1 indicates an error, while any other integer
 		 *         indicates success
 		 */
-		int loadScene( Glib::ustring filename );
+		int loadScene( const std::string& filename );
 
 		/**
 		 * @brief Redraws this Renderer's scene.
@@ -112,6 +113,24 @@ class Renderer {
 		 * @brief The camera view to be rendered.
 		 */
 		Camera camera;
+
+		// --- GPU state (shader pipeline; replaces fixed-function OpenGL) ---
+		/** Compiled and linked shader program. */
+		GLuint program;
+		/** Vertex array and buffer holding every Poly's vertices. */
+		GLuint vao;
+		GLuint vbo;
+		/** Where each Poly's vertices live in the buffer (triangle fan). */
+		std::vector<GLint> polyFirst;
+		std::vector<GLsizei> polyCount;
+		/** Uniform locations. */
+		GLint uProj, uMV, uLightPos, uLightDir, uUseTex, uTex;
+		/** A 1x1 white texture bound when a face has no texture. */
+		GLuint whiteTexture;
+		Mat4 projection;
+
+		bool buildProgram();
+		void uploadScene();
 };
 
 #endif

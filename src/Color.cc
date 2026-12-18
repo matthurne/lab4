@@ -2,7 +2,7 @@
  * Filename:
  * //myfiles/classfiles/StudentFiles/CS/chase/Graphics/MH1252/Lab4/Color.cc
  * 
- * Author: Matthew R. Hurne
+ * Author: Matt Hurne
  * Last Modified: 9 October 2005
  * Version: 1.0
  *
@@ -10,7 +10,7 @@
 
 #include "Color.h"
 
-Color::Color(GLdouble r, GLdouble g, GLdouble b, GLdouble a)
+Color::Color(double r, double g, double b, double a)
 :
 	red(r),
 	green(g),

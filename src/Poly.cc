@@ -2,7 +2,7 @@
  * Filename:
  * //myfiles/classfiles/StudentFiles/CS/chase/Graphics/MH1252/Lab4/Poly.cc
  * 
- * Author: Matthew R. Hurne
+ * Author: Matt Hurne
  * Last Modified: 1 November 2005
  * Version: 1.0
  *
@@ -68,30 +68,33 @@ GLuint Poly::loadTexture( string filename ) {
 	glBindTexture( GL_TEXTURE_2D, glTexture );
 
 	// Set texture filtering, clamping/repeating options
-	glTexParameteri( GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_LINEAR );
+	glTexParameteri( GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_LINEAR_MIPMAP_LINEAR );
 	glTexParameteri( GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_LINEAR );
 	glTexParameteri( GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_REPEAT );
 	glTexParameteri( GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, GL_REPEAT );
 
-	// Set texture drawing mode
-	glTexEnvf( GL_TEXTURE_ENV, GL_TEXTURE_ENV_MODE, GL_MODULATE );
+	// Convert whatever the file held (RGB, RGBA, palette...) to tightly
+	// packed RGBA so the upload below is always correct
+	SDL_Surface *rgba = SDL_ConvertSurfaceFormat( image, SDL_PIXELFORMAT_RGBA32, 0 );
+	SDL_FreeSurface( image );
+	if( rgba == NULL ) {
+		cerr << "Texture image could not be converted: " << SDL_GetError() << endl;
+		glDeleteTextures( 1, &glTexture );
+		return 0;
+	}
+
+	// RGBA32 pixels are 4 bytes each, so rows are 4-byte aligned
+	glPixelStorei( GL_UNPACK_ALIGNMENT, 4 );
 
 	// Load the texture data into video memory
-	glTexImage2D(    GL_TEXTURE_2D, // target
-	                             0, // level of detail (used for textures
-	                                //    with multiple resolutions)
-	                        GL_RGB, // internal format (the number of color
-	                                //    components in the texture)
-	                      image->w, // width
-	                      image->h, // height
-	                             0, // border width (0 or 1)
-	                        GL_RGB, // format of image data (RGB, RGBA...etc)
-	              GL_UNSIGNED_BYTE, // type of image data
-	                 image->pixels  // pixels (also known as texels)
-	            );
+	glTexImage2D( GL_TEXTURE_2D, 0, GL_RGBA, rgba->w, rgba->h, 0,
+	              GL_RGBA, GL_UNSIGNED_BYTE, rgba->pixels );
+
+	// Detailed textures shimmer (moire) when shrunk on screen without mipmaps
+	glGenerateMipmap( GL_TEXTURE_2D );
 
 	// We don't need this anymore
-	SDL_FreeSurface( image );
+	SDL_FreeSurface( rgba );
 
 	return glTexture;
 }

@@ -2,14 +2,14 @@
  * Filename:
  * //myfiles/classfiles/StudentFiles/CS/chase/Graphics/MH1252/Lab4/GameTimer.h
  * 
- * Author: Matthew R. Hurne
+ * Author: Matt Hurne
  * Last Modified: 29 October 2005
  * Version: 1.0
  *
  */
 
 /***************************************************************************
- *   Copyright (C) 2005 Matthew R. Hurne                                   *
+ *   Copyright (C) 2005 Matt Hurne                                         *
  *                                                                         *
  *   This file is part of PNP's Not Pong.                                  *
  *                                                                         *

@@ -3,7 +3,7 @@
  * //myfiles/classfiles/StudentFiles/CS/chase/Graphics/MH1252/Lab4/
  * SceneParser.h
  * 
- * Author: Matthew R. Hurne
+ * Author: Matt Hurne
  * Last Modified: 8 October 2005
  * Version: 2.0
  *
@@ -13,7 +13,7 @@
 #define GUARD_SCENE_PARSER_H
 
 #include <vector>
-#include <libxml++/libxml++.h>
+#include <string>
 #include "Point.h"
 #include "Poly.h"
 
@@ -32,13 +32,13 @@ enum PolySide {
 };
 
 /**
- * @brief A SAX XML parser which builds a collection of Polygons with the XML
- *        data it parses.
+ * @brief An XML parser (pugixml) which builds a collection of Polygons with
+ *        the XML data it parses.
  *
  * Note that any Polys created while parsing must be destroyed from the heap
  * by the user!
  */
-class SceneParser : public xmlpp::SaxParser {
+class SceneParser {
 	public:
 		/**
 		 * @brief Default constructor.
@@ -57,29 +57,19 @@ class SceneParser : public xmlpp::SaxParser {
 		 */
 		std::vector<Poly*>& getScene();
 
-	protected:
 		/**
-		 * @brief This method is called each time the parser encounters an
-		 *        opening XML tag.
+		 * @brief Parses the given scene description file, replacing any Polys
+		 *        previously built.
 		 *
-		 * It overrides a method of the base class.
-		 *
-		 * @param name the name of the element whose start tag has been
-		 *        reached
-		 * @param attributes the attributes of the start tag
+		 * @param filename path to the XML scene file
+		 * @return true on success, false (with message in getError()) on failure
 		 */
-		virtual void on_start_element(const Glib::ustring& name,
-		                              const AttributeList& attributes);
+		bool parseFile(const std::string& filename);
 
 		/**
-		 * @brief This method is called each time the parser encounters a
-		 *        closing XML tag.
-		 *
-		 * It overrides a method of the base class.
-		 *
-		 * @param name the name of the element whose end tag has been reached
+		 * @brief Description of the last parse failure.
 		 */
-		virtual void on_end_element(const Glib::ustring& name);
+		const std::string& getError() const;
 
 	private:
 		/**
@@ -99,10 +89,16 @@ class SceneParser : public xmlpp::SaxParser {
 		 *        attributes should be applied to.
 		 */
 		PolySide side;
+
+		std::string error;
 };
 
 inline std::vector<Poly*>& SceneParser::getScene() {
 	return scene;
+}
+
+inline const std::string& SceneParser::getError() const {
+	return error;
 }
 
 #endif

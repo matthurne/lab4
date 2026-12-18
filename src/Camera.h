@@ -2,7 +2,7 @@
  * Filename:
  * //myfiles/classfiles/StudentFiles/CS/chase/Graphics/MH1252/Lab4/Camera.h
  * 
- * Author: Matthew R. Hurne
+ * Author: Matt Hurne
  * Last Modified: 29 October 2005
  * Version: 1.0
  *

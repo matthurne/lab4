@@ -2,7 +2,7 @@
  * Filename:
  * //myfiles/classfiles/StudentFiles/CS/chase/Graphics/MH1252/Lab4/Point.h
  * 
- * Author: Matthew R. Hurne
+ * Author: Matt Hurne
  * Last Modified: 8 October 2005
  * Version: 1.0
  *
@@ -11,7 +11,7 @@
 #ifndef GUARD_POINT_H
 #define GUARD_POINT_H
 
-#include "OpenGL/gl.h"
+#include "GLHeaders.h"
 #include "Color.h"
 
 /**
@@ -29,32 +29,32 @@ struct Point {
 	 * @param s initial value for this point's s-coordinate (texture)
 	 * @param t initial value for this point's t-coordinate (texture)
 	 */
-	Point( GLdouble x = 0.0,
-	       GLdouble y = 0.0,
-	       GLdouble z = 0.0,
-	       GLdouble s = 0.0,
-	       GLdouble t = 0.0 );
+	Point( double x = 0.0,
+	       double y = 0.0,
+	       double z = 0.0,
+	       double s = 0.0,
+	       double t = 0.0 );
 
 	/**
 	 * @brief This point's x-coordinate.
 	 */
-	GLdouble x;
+	double x;
 	/**
 	 * @brief This point's y-coordinate.
 	 */
-	GLdouble y;
+	double y;
 	/**
 	 * @brief This point's z-coordinate.
 	 */
-	GLdouble z;
+	double z;
 	/**
 	 * @brief The texture s-coordinate to map to this point.
 	 */
-	GLdouble s;
+	double s;
 	/**
 	 * @brief The texture t-coordinate to map to this point.
 	 */
-	GLdouble t;
+	double t;
 	/**
 	 * @brief This point's color.
 	 */

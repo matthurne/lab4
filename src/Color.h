@@ -2,7 +2,7 @@
  * Filename:
  * //myfiles/classfiles/StudentFiles/CS/chase/Graphics/MH1252/Lab4/Color.h
  * 
- * Author: Matthew R. Hurne
+ * Author: Matt Hurne
  * Last Modified: 8 October 2005
  * Version: 1.0
  *
@@ -11,7 +11,7 @@
 #ifndef GUARD_COLOR_H
 #define GUARD_COLOR_H
 
-#include "OpenGL/gl.h"
+#include "GLHeaders.h"
 
 /**
  * @brief An RGBA color.
@@ -25,35 +25,35 @@ struct Color {
 	 * @param b the blue component for this Color
 	 * @param a the alpha component for this Color
 	 */
-	Color(GLdouble r = 0.0,
-	      GLdouble g = 0.0,
-	      GLdouble b = 0.0,
-	      GLdouble a = 1.0);
+	Color(double r = 0.0,
+	      double g = 0.0,
+	      double b = 0.0,
+	      double a = 1.0);
 
 	/**
 	 * @brief This Color's red component.
 	 *
 	 * This should be a value between 0.0 and 1.0.
 	 */
-	GLdouble red;
+	double red;
 	/**
 	 * @brief This Color's green component.
 	 *
 	 * This should be a value between 0.0 and 1.0.
 	 */
-	GLdouble green;
+	double green;
 	/**
 	 * @brief This Color's blue component.
 	 *
 	 * This should be a value between 0.0 and 1.0.
 	 */
-	GLdouble blue;
+	double blue;
 	/**
 	 * @brief This Color's alpha component.
 	 *
 	 * This should be a value between 0.0 and 1.0.
 	 */
-	GLdouble alpha;
+	double alpha;
 };
 
 #endif
