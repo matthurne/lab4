@@ -4,7 +4,7 @@
 #include <cstring>
 #include <vector>
 #include "SDL2/SDL.h"
-#include "SDL2/SDL_opengl.h"
+#include "GLHeaders.h"
 #include "Point.h"
 #include "Renderer.h"
 #include "GameTimer.h"
@@ -98,12 +98,26 @@ int main( int argc, char* argv[] ) {
 	// SDL_GL_SetAttribute( SDL_GL_ALPHA_SIZE,   8 );
 	// SDL_GL_SetAttribute( SDL_GL_DOUBLEBUFFER, 1 );
 
+	// Ask for a modern GL context: OpenGL 3.3 core on desktop, OpenGL ES 3.0
+	// (WebGL2) when built with Emscripten
+#ifdef __EMSCRIPTEN__
+	SDL_GL_SetAttribute( SDL_GL_CONTEXT_PROFILE_MASK, SDL_GL_CONTEXT_PROFILE_ES );
+	SDL_GL_SetAttribute( SDL_GL_CONTEXT_MAJOR_VERSION, 3 );
+	SDL_GL_SetAttribute( SDL_GL_CONTEXT_MINOR_VERSION, 0 );
+#else
+	SDL_GL_SetAttribute( SDL_GL_CONTEXT_PROFILE_MASK, SDL_GL_CONTEXT_PROFILE_CORE );
+	SDL_GL_SetAttribute( SDL_GL_CONTEXT_MAJOR_VERSION, 3 );
+	SDL_GL_SetAttribute( SDL_GL_CONTEXT_MINOR_VERSION, 3 );
+	SDL_GL_SetAttribute( SDL_GL_CONTEXT_FLAGS, SDL_GL_CONTEXT_FORWARD_COMPATIBLE_FLAG );
+#endif
+	SDL_GL_SetAttribute( SDL_GL_DEPTH_SIZE, 24 );
+
 	// Create the OpenGL surface
 	SDL_Window *screen = SDL_CreateWindow("Lab 4",
                           SDL_WINDOWPOS_UNDEFINED,
                           SDL_WINDOWPOS_UNDEFINED,
                           800, 600,
-                          SDL_WINDOW_OPENGL);
+                          SDL_WINDOW_OPENGL | SDL_WINDOW_ALLOW_HIGHDPI);
 
 	if ( screen == NULL ) {
     	cerr << "Can't set OpenGL mode: " << SDL_GetError() << endl;
@@ -197,11 +211,12 @@ int main( int argc, char* argv[] ) {
 			timer.reset();
 		}
 
-		// Draw the scene!
+		// Draw the scene!  (Viewport follows the real pixel size, which on
+		// high-DPI displays is larger than the 800x600 window)
+		int dw, dh;
+		SDL_GL_GetDrawableSize( screen, &dw, &dh );
+		glViewport( 0, 0, dw, dh );
 		renderer.redraw();
-		
-		// Flush the OpenGL pipeline
-		glFlush();
 
 		// Optionally save a frame to disk and quit (useful for testing)
 		if( screenshotPath && ++frames == 5 ) {

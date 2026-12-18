@@ -14,7 +14,8 @@
 #include <vector>
 #include <string>
 #include "SDL2/SDL.h"
-#include "SDL_opengl.h"
+#include "GLHeaders.h"
+#include "Mat4.h"
 #include "Poly.h"
 #include "SceneParser.h"
 #include "Camera.h"
@@ -112,6 +113,24 @@ class Renderer {
 		 * @brief The camera view to be rendered.
 		 */
 		Camera camera;
+
+		// --- GPU state (shader pipeline; replaces fixed-function OpenGL) ---
+		/** Compiled and linked shader program. */
+		GLuint program;
+		/** Vertex array and buffer holding every Poly's vertices. */
+		GLuint vao;
+		GLuint vbo;
+		/** Where each Poly's vertices live in the buffer (triangle fan). */
+		std::vector<GLint> polyFirst;
+		std::vector<GLsizei> polyCount;
+		/** Uniform locations. */
+		GLint uProj, uMV, uLightPos, uLightDir, uUseTex, uTex;
+		/** A 1x1 white texture bound when a face has no texture. */
+		GLuint whiteTexture;
+		Mat4 projection;
+
+		bool buildProgram();
+		void uploadScene();
 };
 
 #endif

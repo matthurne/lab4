@@ -25,10 +25,9 @@ target_link_libraries(lab4 PRIVATE PkgConfig::SDL2 PkgConfig::SDL2_IMAGE)
 if(APPLE)
   find_library(OPENGL_FRAMEWORK OpenGL REQUIRED)
   target_link_libraries(lab4 PRIVATE ${OPENGL_FRAMEWORK})
-  target_compile_definitions(lab4 PRIVATE GL_SILENCE_DEPRECATION)
 else()
   find_package(OpenGL REQUIRED)
-  target_link_libraries(lab4 PRIVATE OpenGL::GL OpenGL::GLU)
+  target_link_libraries(lab4 PRIVATE OpenGL::GL)
 endif()
 
 # Run from bin/ so scenes/ and images/ resolve

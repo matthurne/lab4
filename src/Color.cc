@@ -10,7 +10,7 @@
 
 #include "Color.h"
 
-Color::Color(GLdouble r, GLdouble g, GLdouble b, GLdouble a)
+Color::Color(double r, double g, double b, double a)
 :
 	red(r),
 	green(g),

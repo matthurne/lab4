@@ -8,10 +8,10 @@
  *
  */
 
-#include "OpenGL/gl.h"
+#include "GLHeaders.h"
 #include "Point.h"
 
-Point::Point(GLdouble xx, GLdouble yy, GLdouble zz, GLdouble ss, GLdouble tt)
+Point::Point(double xx, double yy, double zz, double ss, double tt)
 :
 	x(xx),
 	y(yy),
