@@ -1,5 +1,8 @@
 #include <cstdlib>
 #include <iostream>
+#include <string>
+#include <cstring>
+#include <vector>
 #include "SDL2/SDL.h"
 #include "SDL2/SDL_opengl.h"
 #include "Point.h"
@@ -14,7 +17,13 @@ using std::freopen;
 
 int main( int argc, char* argv[] ) {
 	// Read in the path to the XML scene description file
-	Glib::ustring filename;
+	std::string filename;
+	const char* screenshotPath = NULL; // optional: --screenshot out.bmp
+	for( int i = 2; i + 1 < argc; ++i ) {
+		if( std::string( argv[i] ) == "--screenshot" ) {
+			screenshotPath = argv[i + 1];
+		}
+	}
 	if( argc > 1 ) {
 		filename = argv[1];
 	} else {
@@ -102,6 +111,17 @@ int main( int argc, char* argv[] ) {
     	return -1;
 	}
 
+	// SDL2 requires an explicit OpenGL context; without one every gl* call
+	// is a no-op and the window stays blank.
+	SDL_GLContext glContext = SDL_GL_CreateContext( screen );
+	if ( glContext == NULL ) {
+		cerr << "Can't create OpenGL context: " << SDL_GetError() << endl;
+		SDL_DestroyWindow( screen );
+		SDL_Quit();
+		return -1;
+	}
+	SDL_GL_SetSwapInterval( 1 ); // vsync
+
 	// Create and initialize the scene renderer
 	Renderer renderer;
 	if( renderer.loadScene( filename ) == -1 ) {
@@ -119,6 +139,7 @@ int main( int argc, char* argv[] ) {
 	bool done = false;
 	SDL_Event event;
 	bool rotating = true;
+	int frames = 0;
 	GameTimer timer;
 	while( !done ) {
 		// Get and process any and all events on the event queue
@@ -182,11 +203,29 @@ int main( int argc, char* argv[] ) {
 		// Flush the OpenGL pipeline
 		glFlush();
 
+		// Optionally save a frame to disk and quit (useful for testing)
+		if( screenshotPath && ++frames == 5 ) {
+			int w, h;
+			SDL_GL_GetDrawableSize( screen, &w, &h );
+			SDL_Surface* shot = SDL_CreateRGBSurfaceWithFormat( 0, w, h, 32, SDL_PIXELFORMAT_RGBA32 );
+			std::vector<unsigned char> px( (size_t)w * h * 4 );
+			glReadPixels( 0, 0, w, h, GL_RGBA, GL_UNSIGNED_BYTE, px.data() );
+			for( int y = 0; y < h; ++y ) { // flip vertically
+				memcpy( (unsigned char*)shot->pixels + (size_t)y * shot->pitch,
+				        &px[(size_t)(h - 1 - y) * w * 4], (size_t)w * 4 );
+			}
+			SDL_SaveBMP( shot, screenshotPath );
+			SDL_FreeSurface( shot );
+			done = true;
+		}
+
 		// Flip the back buffer to the primary
 		SDL_GL_SwapWindow(screen);
 	}
 
 	// Cleanup and exit
+	SDL_GL_DeleteContext( glContext );
+	SDL_DestroyWindow( screen );
 	SDL_Quit();
 	return 0;
 }

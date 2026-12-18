@@ -7,17 +7,15 @@
  * Last Modified: 7 October 2005
  * Version: 1.0
  *
+ * Modernized: parsing now uses pugixml (DOM) instead of libxml++ (SAX).
  */
 
-#include <cstdlib>
 #include <string>
-#include <libxml++/libxml++.h>
-#include "OpenGL/gl.h"
+#include <pugixml.hpp>
 #include "Point.h"
 #include "Poly.h"
 #include "SceneParser.h"
 
-using std::atof;
 using std::string;
 
 SceneParser::SceneParser()
@@ -30,113 +28,57 @@ side(POLY_FRONT)
 SceneParser::~SceneParser() {
 }
 
-void SceneParser::on_start_element( const Glib::ustring& name,
-	                                const AttributeList& attributes )
-{
-	// We are at the opening tag for an element
-	if( name == "polygon" ) {
-		// Build a new Polygon
+static Point readPoint( const pugi::xml_node& n, bool withTexCoords ) {
+	double x = n.attribute("x").as_double();
+	double y = n.attribute("y").as_double();
+	double z = n.attribute("z").as_double();
+	if( withTexCoords ) {
+		return Point( x, y, z, n.attribute("s").as_double(), n.attribute("t").as_double() );
+	}
+	return Point( x, y, z );
+}
+
+bool SceneParser::parseFile( const string& filename ) {
+	error.clear();
+	pugi::xml_document doc;
+	pugi::xml_parse_result result = doc.load_file( filename.c_str() );
+	if( !result ) {
+		error = string( "XML error in " ) + filename + ": " + result.description();
+		return false;
+	}
+
+	// Every <polygon> element anywhere in the document becomes a Poly
+	for( pugi::xpath_node xn : doc.select_nodes( "//polygon" ) ) {
+		pugi::xml_node polyNode = xn.node();
 		poly = new Poly();
-	} else if( name == "vertex" ) {
-		// Build a new Vertex and add it to the current Poly.  The x, y,
-		// and z-coordinates of the Vertex are attributes of its tag, as well
-		// as the texture s and t-coordinates to map to the current vertex
-		GLdouble x, y, z, s, t;
-		// Read and process each of the Vertex tag's attributes
-		for( xmlpp::SaxParser::AttributeList::const_iterator iter = attributes.begin(); iter != attributes.end(); ++iter )
-		{
-			// For the attributes x, y, and z, convert the string value to a
-			// double
-			if( iter->name == "x" ) {
-				x = atof( iter->value.c_str() );
-			} else if( iter->name == "y" ) {
-				y = atof(iter->value.c_str() );
-			} else if( iter->name == "z" ) {
-				z = atof(iter->value.c_str() );
-			} else if( iter->name == "s" ) {
-				s = atof(iter->value.c_str() );
-			} else if( iter->name == "t" ) {
-				t = atof(iter->value.c_str() );
-			}
-		}
-		poly->addVertex( Point(x, y, z, s, t) );
-	} else if( name == "side" ) {
-		for( xmlpp::SaxParser::AttributeList::const_iterator iter = attributes.begin(); iter != attributes.end(); ++iter )
-		{
-			if( iter->name == "name" ) {
-				if( iter->value == "front" ) {
-					side = POLY_FRONT;
-				} else if( iter->value == "back" ) {
-					side = POLY_BACK;
+		for( pugi::xml_node child : polyNode.children() ) {
+			string name = child.name();
+			if( name == "vertex" ) {
+				poly->addVertex( readPoint( child, true ) );
+			} else if( name == "normal" ) {
+				poly->setNormal( readPoint( child, false ) );
+			} else if( name == "side" ) {
+				side = string( child.attribute("name").value() ) == "back" ? POLY_BACK : POLY_FRONT;
+				for( pugi::xml_node attr : child.children() ) {
+					string aname = attr.name();
+					if( aname == "color" ) {
+						Color color;
+						color.red   = attr.attribute("r").as_double();
+						color.green = attr.attribute("g").as_double();
+						color.blue  = attr.attribute("b").as_double();
+						color.alpha = attr.attribute("a").as_double();
+						if( side == POLY_FRONT ) poly->frontColor = color;
+						else poly->backColor = color;
+					} else if( aname == "texture" ) {
+						string src = attr.attribute("src").value();
+						if( side == POLY_FRONT ) poly->setFrontTexture( src );
+						else poly->setBackTexture( src );
+					}
 				}
 			}
 		}
-	} else if( name == "color" ) {
-		// Set the current Poly's color to the RGBA value in the color tag
-		Color color;
-		// Read and process each of the color tag's attributes
-		for( xmlpp::SaxParser::AttributeList::const_iterator iter = attributes.begin(); iter != attributes.end(); ++iter )
-		{
-			// For the attributes r, g, b, and a, convert the string value to
-			// a double
-			if( iter->name == "r" ) {
-				color.red = atof(  iter->value.c_str() );
-			} else if( iter->name == "g" ) {
-				color.green = atof( iter->value.c_str() );
-			} else if( iter->name == "b" ) {
-				color.blue = atof( iter->value.c_str() );
-			} else if( iter->name == "a" ) {
-				color.alpha = atof( iter->value.c_str() );
-			}
-		}
-		if( side == POLY_FRONT ) {
-			poly->frontColor = color;
-		} else {
-			poly->backColor = color;
-		}
-	} else if( name == "texture" ) {
-		// Set the current Poly's texture to the image in the texture tag
-		// Read and process each of the texture tag's attributes
-		string filename;
-		for( xmlpp::SaxParser::AttributeList::const_iterator iter = attributes.begin(); iter != attributes.end(); ++iter )
-		{
-			// The only attribute we're interested in is the image "src"
-			if( iter->name == "src" ) {
-				filename = iter->value;
-			}
-		}
-		if( side == POLY_FRONT ) {
-			poly->setFrontTexture( filename );
-		} else {
-			poly->setBackTexture( filename );
-		}
-	} else if( name == "normal" ) {
-		// Get the current Poly's normal.  The x, y, and z-coordinates of the
-		// Normal are attributes of its tag
-		GLdouble x, y, z, s, t;
-		// Read and process each of the Normal tag's attributes
-		for( xmlpp::SaxParser::AttributeList::const_iterator iter = attributes.begin(); iter != attributes.end(); ++iter )
-		{
-			// For the attributes x, y, and z, convert the string value to a
-			// double
-			if( iter->name == "x" ) {
-				x = atof( iter->value.c_str() );
-			} else if( iter->name == "y" ) {
-				y = atof(iter->value.c_str() );
-			} else if( iter->name == "z" ) {
-				z = atof(iter->value.c_str() );
-			}
-		}
-		poly->setNormal( Point(x, y, z) );
-	}
-}
-
-void SceneParser::on_end_element( const Glib::ustring& name ) {
-	// We are at the ending tag for an element
-	if( name == "polygon" ) {
-		// The current Polygon's Vertices (should) have all been read from
-		// the XML, so add the Polygon to the collection
-		scene.push_back(poly);
+		scene.push_back( poly );
 		poly = NULL;
 	}
+	return true;
 }

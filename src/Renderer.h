@@ -12,7 +12,7 @@
 #define GUARD_RENDERER_H
 
 #include <vector>
-#include <libxml++/libxml++.h> // for Glib::ustring
+#include <string>
 #include "SDL2/SDL.h"
 #include "SDL_opengl.h"
 #include "Poly.h"
@@ -44,7 +44,7 @@ class Renderer {
 		 *         loaded: -1 indicates an error, while any other integer
 		 *         indicates success
 		 */
-		int loadScene( Glib::ustring filename );
+		int loadScene( const std::string& filename );
 
 		/**
 		 * @brief Redraws this Renderer's scene.

@@ -12,7 +12,6 @@
 #include <cstdlib>
 #include <iostream>
 #include <vector>
-#include <libxml++/libxml++.h>
 #include "SDL2/SDL.h"
 #include "SDL_opengl.h"
 #include "OpenGL/glu.h"
@@ -63,16 +62,15 @@ Renderer::~Renderer() {
 	}
 }
 
-int Renderer::loadScene( Glib::ustring filename ) {
+int Renderer::loadScene( const std::string& filename ) {
 	// Parse the scene description file and build the CGM
-	try {
-		parser.parse_file( filename );
-	} catch( const xmlpp::exception& ex ) {
-		cerr << "libxml++ exception: " << ex.what() << endl;
+	if( !parser.parseFile( filename ) ) {
+		cerr << parser.getError() << endl;
 		return -1;
 	}
 	// Get the CGM from the parser
 	scene = parser.getScene();
+	return 0;
 }
 
 void Renderer::redraw() {
