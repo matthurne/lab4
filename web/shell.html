@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lab 4 — rotating scene</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #111; color: #ccc;
+               font: 15px/1.4 system-ui, sans-serif; }
+  body { display: flex; flex-direction: column; align-items: center;
+         justify-content: center; gap: 10px; }
+  /* The scene's projection is 4:3, so keep the canvas 4:3 and fit it to the
+     screen. touch-action:none stops the page scrolling while you drag. */
+  canvas { width: min(100vw, calc((100vh - 70px) * 4 / 3)); aspect-ratio: 4 / 3;
+           background: #000; touch-action: none; outline: none; display: block; }
+  #status { min-height: 1.4em; }
+  #hint { opacity: .7; font-size: 13px; text-align: center; padding: 0 12px; }
+  nav a { color: #8cf; margin: 0 8px; }
+</style>
+</head>
+<body>
+  <canvas id="canvas" tabindex="-1" oncontextmenu="event.preventDefault()"></canvas>
+  <div id="status">Downloading…</div>
+  <nav><a href="?scene=house">house</a><a href="?scene=simple">cube</a></nav>
+  <div id="hint">Drag to orbit · tap (or Space) to pause/resume</div>
+  <script>
+    const params = new URLSearchParams(location.search);
+    const scene = ['house', 'simple'].includes(params.get('scene')) ? params.get('scene') : 'house';
+    var Module = {
+      arguments: ['scenes/' + scene + '.xml'],
+      canvas: document.getElementById('canvas'),
+      print: (t) => console.log(t),
+      printErr: (t) => console.error(t),
+      setStatus: (t) => { document.getElementById('status').textContent = t; },
+      onAbort: () => { document.getElementById('status').textContent = 'Failed to start (see console)'; },
+    };
+    window.addEventListener('error', () => Module.setStatus('Failed to start (see console)'));
+  </script>
+  {{{ SCRIPT }}}
+</body>
+</html>
